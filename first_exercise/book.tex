@@ -1,0 +1,34 @@
+\documentclass[12pt, oneside]{book}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english, russian]{babel}
+\usepackage{titlesec}
+\usepackage{changepage}
+\usepackage[a4paper, left=3cm, right=2cm, top=1.5cm, bottom=2cm]{geometry}
+\usepackage{indentfirst}
+
+
+\titleformat{\chapter}[block]{\Large\bfseries\filcenter}{}{0pt}{}
+
+\author{\LARGE \textbf{ДАНИИЛ ХАРМС}}
+\title{Избранные произведения}
+\date{}
+\setlength{\parindent}{1.25cm}
+
+\begin{document}
+    \maketitle
+
+    \chapter*{\normalsize АНЕКДОТЫ ИЗ ЖИЗНИ ПУШКИНА}
+    \begin{adjustwidth}{1.5cm}{2.5cm}
+        \input{story1}
+    \end{adjustwidth}
+    
+
+    \chapter*{\normalsize ФЕДЯ ДАВИДОВИЧ}
+    \input{story2}
+
+    \chapter*{\normalsize НАЧАЛО ОЧЕНЬ ХОРОШЕГО ЛЕТНЕГО ДНЯ (СИМФОНИЯ)}
+    \input{story3}
+    
+\end{document}
