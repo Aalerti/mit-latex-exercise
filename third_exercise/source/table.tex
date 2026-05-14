@@ -1,0 +1,20 @@
+\section{Сравнение механизмов синхронизации}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4cm}|p{2cm}|p{6cm}|p{3cm}|}
+        \hline
+        \textbf{Механизм} & \textbf{Блокирует монитор} & \textbf{Где применять} & \textbf{Защищает от race condition} \\
+        \hline
+        \texttt{synchronized} & Да & Когда нужен эксклюзивный доступ к блоку кода & Да \\
+        \hline
+        \texttt{volatile} & Нет & Для флагов и одиночных переменных & Нет \\
+        \hline
+        \texttt{ReentrantLock} & Да & Когда нужен эксклюзивный доступ с расширенными возможностями & Да \\
+        \hline
+        \texttt{AtomicInteger} & Нет & Для счётчиков и общих числовых переменных & Да \\
+        \hline
+    \end{tabular}
+    \caption{Сравнение механизмов синхронизации в Java}
+    \label{tab:sync_comparison}
+\end{table}

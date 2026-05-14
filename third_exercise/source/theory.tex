@@ -1,0 +1,57 @@
+\section{Теоретические основы многопоточности}
+    \subsection{Закон Амдала}
+    Закон Амдала описывает теоретическое максимальное ускорение программы при использовании нескольких потоков. Пусть~$p$~--- доля параллельно выполняемого кода, а~$n$~--- количество 
+    потоков. Тогда ускорение~$S(n)$ вычисляется по формуле:
+    \begin{equation}
+        S(n) = \frac{1}{(1-p) + \frac{p}{n}}
+        \label{eq:amdal}
+    \end{equation}
+    Из формулы~\ref{eq:amdal} видно, что при увеличении числа 
+    потоков~$n$ ускорение~$S(n)$ ограничено последовательной 
+    частью программы~$(1-p)$.
+
+
+    \subsection{Предельное ускорение}
+    Рассмотрим предельный случай закона Амдала при~$n \to \infty$.
+    При неограниченном увеличении числа потоков ускорение стремится
+    к предельному значению~$S_{max}$:
+    \begin{equation}
+        S_{max} = \lim_{n \to \infty} S(n) = \frac{1}{1-p}
+        \label{eq:limit_ex}
+    \end{equation}
+    Из формулы~\ref{eq:limit_ex} следует, что при~$p = 0.9$ 
+    максимальное ускорение не превысит~$S_{max} = 10$, 
+    сколько бы потоков мы ни добавили.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\linewidth]{images/amdahl_graph.png}
+        \caption{График закона Амдала}
+        \label{fig:amdal_graph}
+    \end{figure}
+
+
+    \subsection{Оптимальный размер ThreadPool}
+    Для эффективного использования ресурсов процессора важно 
+    правильно выбрать размер пула потоков~\texttt{ThreadPool}. 
+    Брайан Гетц в книге <<Java Concurrency in Practice>>~\cite{goetz2006} 
+    предлагает следующую формулу:
+    \begin{equation}
+        N_{opt} = N_{cpu} \times U_{cpu} \times \left( 1 + \frac{t_{wait}}{t_{work}} \right)
+        \label{eq:optimum_size_pool}
+    \end{equation}
+    где~$N_{cpu}$~--- количество ядер процессора,
+    $U_{cpu} \in [0, 1]$~--- желаемая загрузка процессора,
+    $t_{wait}$~--- время ожидания задачи,
+    $t_{work}$~--- время выполнения задачи.
+    
+    Например, для четырёхъядерного процессора при~$U_{cpu} = 1$ 
+    и равном времени ожидания и выполнения задачи формула~\ref{eq:optimum_size_pool} 
+    даёт оптимальный размер пула~$N_{opt} = 8$ потоков.
+
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\linewidth]{images/thread-life-cycle.png}
+        \caption{Диаграмма состояний потока в Java}
+        \label{fig:thread_life}
+    \end{figure}
